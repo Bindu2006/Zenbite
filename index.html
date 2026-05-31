@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenBite | Premium Organic & Live Kitchen Delivery</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="ZenBite is a luxury organic food delivery service featuring live-streamed kitchen cooking, dietician-approved recipes, traditional Indian snacks, and sustainable packaging.">
+  <meta name="keywords" content="organic food, live cooking stream, Indian snacks, millet, healthy delivery, premium food app">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Shell Container -->
+  <div id="app-container">
+
+    <!-- Global Floating Picture-in-Picture Video Widget -->
+    <div id="pip-container" class="hidden">
+      <div id="pip-header">
+        <span class="pip-live-badge"><span class="pulse-dot"></span> LIVE COOKING</span>
+        <button id="pip-close-btn" class="icon-btn">&times;</button>
+      </div>
+      <div class="pip-video-wrapper" id="pip-click-target">
+        <video id="pip-video" src="" autoplay loop muted playsinline></video>
+        <div class="pip-overlay">
+          <p id="pip-chef-name">Chef Rahul</p>
+          <span class="pip-action-indicator">Frying Snacks...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Screen Router -->
+    <main id="main-content">
+
+      <!-- SCREEN 1: SPLASH SCREEN -->
+      <section id="screen-splash" class="app-screen active">
+        <div class="splash-content">
+          <div class="splash-logo-container">
+            <img src="assets/logo.png" alt="ZenBite Logo" class="splash-logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%231b4332\'/><path d=\'M50 25 C35 25 25 35 25 50 C25 65 35 75 50 75 C65 75 75 65 75 50 Z\' fill=\'%23fdfbf7\'/><path d=\'M50 35 C42 35 35 42 35 50 C35 58 42 65 50 65 C58 65 65 58 65 50 Z\' fill=\'%23c5a059\'/></svg>'">
+            <div class="logo-gold-ring"></div>
+          </div>
+          <h1 class="splash-title">ZenBite</h1>
+          <p class="splash-tagline">Pure Ingredients. Live Transparency.</p>
+          <div class="splash-loader-bar">
+            <div class="splash-loader-progress"></div>
+          </div>
+          <p class="splash-footer">Dietician Approved &bull; 100% Organic</p>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: AUTHENTICATION SCREEN -->
+      <section id="screen-auth" class="app-screen hidden">
+        <div class="auth-card glass-panel">
+          <div class="auth-header">
+            <div class="mini-logo">
+              <span class="brand-bowl">Bowl</span>
+              <span class="brand-leaf">+ Leaf</span>
+            </div>
+            <h2>Enter the Zen Garden</h2>
+            <p>Experience luxurious, healthy, and organic dining with 100% transparent cooking.</p>
+          </div>
+          
+          <div class="auth-tabs">
+            <button id="tab-login" class="auth-tab-btn active">Sign In</button>
+            <button id="tab-register" class="auth-tab-btn">Register</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="form-login" class="auth-form">
+            <div class="input-group">
+              <label for="login-email">Premium Account Email</label>
+              <input type="email" id="login-email" placeholder="e.g. elegant.lifestyle@gmail.com" required value="guest.zen@zenbite.com">
+            </div>
+            <div class="input-group">
+              <label for="login-password">Security PIN / Password</label>
+              <input type="password" id="login-password" placeholder="••••••••" required value="organiczen123">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full ripple">Begin Dining</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="form-register" class="auth-form hidden">
+            <div class="input-group">
+              <label for="reg-name">Your Noble Name</label>
+              <input type="text" id="reg-name" placeholder="e.g. Raghav Sharma">
+            </div>
+            <div class="input-group">
+              <label for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" placeholder="name@domain.com">
+            </div>
+            <div class="input-group">
+              <label for="reg-password">Create Password</label>
+              <input type="password" id="reg-password" placeholder="Min. 8 characters">
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="reg-agree" checked>
+              <label for="reg-agree">I agree to prioritize my health and consume sustainable ingredients.</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full ripple">Create Account</button>
+          </form>
+          
+          <div class="auth-divider">Or continue with luxury options</div>
+          
+          <div class="auth-socials">
+            <button class="social-btn ripple" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#EA4335" d="M12 5.04c1.78 0 3.38.61 4.64 1.8l3.46-3.46C18.01 1.41 15.24.5 12 .5 7.37.5 3.39 3.16 1.44 7.06l4.04 3.13C6.44 7.39 9 5.04 12 5.04z"/><path fill="#4285F4" d="M23.49 12.27c0-.84-.08-1.65-.21-2.43H12v4.61h6.44c-.28 1.47-1.11 2.71-2.36 3.55l3.66 2.84c2.14-1.98 3.38-4.89 3.38-8.57z"/><path fill="#FBBC05" d="M5.48 14.19c-.25-.75-.39-1.55-.39-2.38s.14-1.63.39-2.38L1.44 6.3C.52 8.16 0 10.22 0 12.38s.52 4.22 1.44 6.08l4.04-3.13v-.01zm6.52 5c3 0 5.51-.99 7.35-2.69l-3.66-2.84c-1.01.68-2.31 1.09-3.69 1.09-3 0-5.56-2.35-6.47-5.15L1.48 12.7c1.95 3.9 5.93 6.49 10.52 6.49z"/></svg>
+              Google
+            </button>
+            <button class="social-btn ripple" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#1b4332"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>
+              Facebook
+            </button>
+          </div>
+          <button id="btn-guest-pass" class="btn btn-link btn-full">Continue as Organic Guest</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: HOME SCREEN -->
+      <section id="screen-home" class="app-screen hidden">
+        
+        <!-- Premium App Header -->
+        <header class="app-header">
+          <div class="header-left">
+            <div class="user-greeting">
+              <span class="greeting-text">Welcome back,</span>
+              <span class="user-name" id="header-user-name"> Raghav Sharma</span>
+            </div>
+            <div class="address-selector ripple">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="geo-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span id="current-address">Vasant Kunj, Luxury Enclave, A-4</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+          
+          <div class="header-right">
+            <!-- Brand Badge -->
+            <div class="header-brand-logo">
+              <img src="assets/logo.png" alt="ZenBite logo" class="brand-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%231b4332\'/><path d=\'M50 25 C35 25 25 35 25 50 C25 65 35 75 50 75 Z\' fill=\'%23c5a059\'/></svg>'">
+              <span class="brand-text">ZenBite</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dynamic Search and Filters -->
+        <div class="search-section">
+          <div class="search-box-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="Search organic recipes, traditional snacks, millets...">
+            <button class="filter-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            </button>
+          </div>
+          
+          <!-- AI Recommendation Spark Bar -->
+          <div class="ai-recommendation-bar ripple" id="ai-recommender">
+            <div class="ai-spark">
+              <span class="spark-icon">✦</span>
+              <span id="ai-recommendation-text">ZenAI Recommends: Low GI Foxtail Millet Khichdi after your morning workout!</span>
+            </div>
+            <span class="ai-badge">ZenAI</span>
+          </div>
+        </div>
+
+        <!-- CATEGORIES SLIDER (8 Home sections) -->
+        <div class="categories-scroll-wrapper">
+          <div class="categories-container" id="categories-list">
+            <button class="category-chip active" data-category="all">
+              <span class="chip-dot"></span> All Food
+            </button>
+            <button class="category-chip" data-category="live-cooking">
+              <span class="chip-dot"></span> Live Cooking Now
+            </button>
+            <button class="category-chip" data-category="healthy-snacks">
+              <span class="chip-dot"></span> Healthy Snacks
+            </button>
+            <button class="category-chip" data-category="millet-specials">
+              <span class="chip-dot"></span> Millet Specials
+            </button>
+            <button class="category-chip" data-category="kids-nutrition">
+              <span class="chip-dot"></span> Kids Nutrition
+            </button>
+            <button class="category-chip" data-category="diabetic-friendly">
+              <span class="chip-dot"></span> Diabetic Friendly
+            </button>
+            <button class="category-chip" data-category="gym-protein">
+              <span class="chip-dot"></span> Gym & Protein
+            </button>
+            <button class="category-chip" data-category="seasonal-specials">
+              <span class="chip-dot"></span> Seasonal Specials
+            </button>
+            <button class="category-chip" data-category="traditional-foods">
+              <span class="chip-dot"></span> Traditional Foods
+            </button>
+          </div>
+        </div>
+
+        <!-- MAIN SCROLLABLE CONTENT BODY -->
+        <div class="home-scroll-area">
+          
+          <!-- FEATURED 1: LIVE KITCHEN TILES -->
+          <section class="home-section" id="section-live-channels">
+            <div class="section-header">
+              <h3>Live Organic Kitchens</h3>
+              <a href="#" class="view-all-link" id="view-all-live-btn">Watch Kitchen Streams</a>
+            </div>
+            
+            <div class="live-kitchen-grid" id="live-kitchen-grid">
+              <!-- Live Video Card 1 -->
+              <div class="live-card ripple" data-video-id="kitchen_1">
+                <div class="live-card-media">
+                  <span class="live-badge">LIVE</span>
+                  <div class="chef-live-preview-box">
+                    <img src="assets/chef.png" alt="Chef Cooking" class="chef-preview-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%231b4332\'/><circle cx=\'50\' cy=\'40\' r=\'15\' fill=\'%23fdfbf7\'/><path d=\'M30 75 Q50 60 70 75 Z\' fill=\'%23fdfbf7\'/><circle cx=\'50\' cy=\'50\' r=\'8\' fill=\'%23c5a059\'/></svg>'">
+                    <div class="pulse-overlay"></div>
+                  </div>
+                  <div class="viewer-count">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span>1.4k watching</span>
+                  </div>
+                </div>
+                <div class="live-card-info">
+                  <div class="live-chef-profile">
+                    <span class="chef-avatar">R</span>
+                    <div>
+                      <h4>Chef Rahul's Organic Kitchen</h4>
+                      <p>Currently frying: Baked Millet Samosas</p>
+                    </div>
+                  </div>
+                  <div class="live-card-tags">
+                    <span class="badge-dietician">Dietician Approved</span>
+                    <span class="badge-organic">Certified Farm-to-Table</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PRODUCTS LIST SECTION -->
+          <section class="home-section" id="section-menu-products">
+            <div class="section-header">
+              <h3 id="menu-section-title">Nourishing Organic Menu</h3>
+              <span class="section-subtitle">Freshly Handcrafted</span>
+            </div>
+
+            <!-- Dynamic Menu Grid -->
+            <div class="menu-grid" id="menu-items-grid">
+              <!-- Dynamically populated in app.js -->
+            </div>
+          </section>
+
+          <!-- HEALTHY LIFESTYLE BANNERS -->
+          <section class="home-section subscription-highlight-banner">
+            <div class="sub-banner-content">
+              <span class="banner-badge">ZenBite Club</span>
+              <h3>Elite Weekly Millet & Macro Meal Plan</h3>
+              <p>Get daily dietician-approved organic meals delivered in thermal bagasse boxes. Cancel or swap anytime.</p>
+              <button class="btn btn-secondary btn-sm ripple" id="home-sub-btn">Explore Subscription Plans</button>
+            </div>
+            <div class="sub-banner-graphic">
+              <!-- Premium sustainable box display SVG or CSS graphic -->
+              <div class="eco-box-svg">
+                <svg viewBox="0 0 100 100" width="80" height="80">
+                  <polygon points="50,15 85,32 85,68 50,85 15,68 15,32" fill="#c5a059" opacity="0.8"/>
+                  <polygon points="50,22 80,36 80,64 50,78 20,64 20,36" fill="#1b4332"/>
+                  <path d="M50,15 L50,85" stroke="#fdfbf7" stroke-width="1.5" stroke-dasharray="3,3"/>
+                  <path d="M15,32 L50,48 L85,32" fill="none" stroke="#fdfbf7" stroke-width="1.5"/>
+                  <!-- Leaf Logo Icon inside box -->
+                  <path d="M50,38 Q42,42 45,52 Q50,48 50,38 Q50,48 55,52 Q58,42 50,38" fill="#c5a059"/>
+                </svg>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: LIVE COOKING SCREEN -->
+      <section id="screen-live" class="app-screen hidden">
+        <div class="live-screen-layout">
+          
+          <!-- Back button and title -->
+          <div class="live-screen-header">
+            <button class="back-btn icon-btn" id="live-back-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <div class="live-header-info">
+              <h3>Live transparency stream</h3>
+              <p>Watching Chef Rahul &bull; Cleanliness Score 99.8%</p>
+            </div>
+            <span class="live-stream-badge">LIVE 1080p</span>
+          </div>
+
+          <!-- Video Stream Container -->
+          <div class="main-video-player-container">
+            <video id="live-main-video" src="" autoplay loop muted playsinline></video>
+            
+            <!-- Floating Chef status updates -->
+            <div class="chef-status-overlay">
+              <div class="chef-chef-avatar">CR</div>
+              <div class="chef-chef-status">
+                <span class="chef-live-action">Chef Rahul added <strong>Organic Rock Salt</strong></span>
+                <span class="chef-live-time">10s ago</span>
+              </div>
+            </div>
+            
+            <!-- Video Control Overlays -->
+            <div class="video-overlay-controls">
+              <button id="video-mute-btn" class="video-control-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none"></path></svg>
+                Unmute Kitchen Audio
+              </button>
+              <span class="hygiene-cert-stamp">ISO 22000 Sterile Kitchen</span>
+            </div>
+          </div>
+
+          <!-- Chat & Recipes split section -->
+          <div class="live-screen-details-grid">
+            
+            <!-- Live Chat Section -->
+            <div class="live-chat-panel glass-panel">
+              <div class="chat-panel-header">
+                <h4>ZenChat Community</h4>
+                <span>Active</span>
+              </div>
+              
+              <!-- Messages scroll viewport -->
+              <div class="chat-messages-container" id="chat-messages-box">
+                <!-- Ticked in by Javascript timer -->
+              </div>
+              
+              <!-- Chat entry form -->
+              <form id="chat-send-form" class="chat-send-input-wrapper">
+                <input type="text" id="chat-input" placeholder="Ask Chef Rahul about ingredients..." required autocomplete="off">
+                <button type="submit" class="chat-send-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- Recipe cooking list / Quick Add panel -->
+            <div class="cooking-now-shelf glass-panel">
+              <div class="shelf-header">
+                <h4>Cooking live in this Kitchen</h4>
+                <p>Order these to get them fresh out of the pan!</p>
+              </div>
+              
+              <div class="shelf-products-list" id="shelf-live-items">
+                <!-- Javascript will load active items here -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: PRODUCT DETAILS PAGE -->
+      <section id="screen-product" class="app-screen hidden">
+        <div class="product-details-container">
+          
+          <!-- Floating Back & Share -->
+          <div class="product-top-bar">
+            <button class="back-btn icon-btn" id="product-back-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <span class="premium-detail-title">ZenBite Gastronomy</span>
+            <button class="share-btn icon-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            </button>
+          </div>
+
+          <!-- Main Product Image with details overlay -->
+          <div class="product-hero-media">
+            <img src="" id="product-detail-image" alt="Product Image">
+            <span class="product-cooked-label" id="product-detail-time-tag">Cooked 8 mins ago</span>
+          </div>
+
+          <!-- Scrollable Body Details -->
+          <div class="product-details-body">
+            
+            <div class="product-title-row">
+              <div>
+                <span class="detail-category-label" id="product-detail-category">Traditional Foods</span>
+                <h2 id="product-detail-title">Organic Sugarcane-Packaged Biryani</h2>
+                <div class="organic-farm-tag">
+                  <span class="gold-leaf-icon">✦</span>
+                  <span id="product-detail-farm">Farm Source: Organic Greens, Haryana Farm #12</span>
+                </div>
+              </div>
+              <div class="product-detail-price" id="product-detail-price">₹280</div>
+            </div>
+
+            <!-- Tags (Dietician Approved, Cooked Just now etc) -->
+            <div class="detail-badges-row">
+              <span class="badge-dietician" id="product-detail-dietician-badge">Dietician Approved</span>
+              <span class="badge-organic" id="product-detail-organic-badge">100% Organic Certified</span>
+              <span class="delivery-time-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                12 Mins
+              </span>
+            </div>
+
+            <!-- Premium Visual Packaging Card -->
+            <div class="packaging-card-highlight glass-panel">
+              <div class="pack-icon">🌱</div>
+              <div class="pack-text">
+                <h5>ZenBite Sugarcane Bagasse Box</h5>
+                <p>Packaged in thermal, 100% biodegradable sugarcane bagasse which preserves optimal texture, retains high heat, and avoids chemical leaching.</p>
+              </div>
+              <span class="eco-seal">Eco-Safe</span>
+            </div>
+
+            <!-- Description -->
+            <div class="detail-description-section">
+              <h4>Dietician's Culinary Narrative</h4>
+              <p id="product-detail-desc">Rich in essential minerals and complex fibers, this meal is masterfully prepared using wood-pressed oils, organic unpolished grains, and hand-ground spice blends to fuel your day without insulin spikes.</p>
+            </div>
+
+            <!-- Nutritional rings breakdown -->
+            <div class="nutrition-breakdown-section">
+              <h4>Macro Nutrient Profile (Per Serving)</h4>
+              
+              <div class="nutrition-rings-grid">
+                
+                <div class="nutrition-ring-item">
+                  <div class="macro-progress-circle" style="background: conic-gradient(#1b4332 var(--val-p, 65%), #e9f5ed 0);">
+                    <div class="macro-inner-circle">
+                      <span id="product-detail-protein">18g</span>
+                    </div>
+                  </div>
+                  <span class="macro-label">Protein</span>
+                </div>
+
+                <div class="nutrition-ring-item">
+                  <div class="macro-progress-circle" style="background: conic-gradient(#c5a059 var(--val-c, 40%), #e9f5ed 0);">
+                    <div class="macro-inner-circle">
+                      <span id="product-detail-carbs">45g</span>
+                    </div>
+                  </div>
+                  <span class="macro-label">Low GI Carbs</span>
+                </div>
+
+                <div class="nutrition-ring-item">
+                  <div class="macro-progress-circle" style="background: conic-gradient(#3d312a var(--val-f, 30%), #e9f5ed 0);">
+                    <div class="macro-inner-circle">
+                      <span id="product-detail-fats">12g</span>
+                    </div>
+                  </div>
+                  <span class="macro-label">Healthy Fats</span>
+                </div>
+
+                <div class="nutrition-ring-item bg-highlight">
+                  <div class="caloric-value">
+                    <span id="product-detail-cals">340</span>
+                    <p>Kcal</p>
+                  </div>
+                  <span class="macro-label">Energy</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Ingredients -->
+            <div class="ingredients-section">
+              <h4>Organic Ingredients</h4>
+              <p id="product-detail-ingredients">Organic Foxtail Millet, Dehydrated Veggies, Unrefined Sea Salt, Wood-Pressed Mustard Oil, Organic Turmeric, Clean Hand-Chop Spices.</p>
+            </div>
+
+          </div>
+
+          <!-- Add to cart sticky footer -->
+          <footer class="product-sticky-footer">
+            <div class="quantity-controller">
+              <button class="qty-btn" id="detail-qty-minus">-</button>
+              <span class="qty-count" id="detail-qty-val">1</span>
+              <button class="qty-btn" id="detail-qty-plus">+</button>
+            </div>
+            <button class="btn btn-primary btn-add-cart ripple" id="detail-add-cart-btn">
+              Add to Organic Basket &bull; <span id="detail-total-price">₹280</span>
+            </button>
+          </footer>
+
+        </div>
+      </section>
+
+      <!-- SCREEN 6: CART SCREEN -->
+      <section id="screen-cart" class="app-screen hidden">
+        <div class="cart-screen-layout">
+          
+          <div class="cart-header">
+            <button class="back-btn icon-btn" id="cart-back-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <h3>Organic Basket</h3>
+            <span class="cart-items-count" id="cart-nav-count">0 items</span>
+          </div>
+
+          <div class="cart-body-scroll">
+            
+            <!-- Empty state -->
+            <div class="cart-empty-state" id="cart-empty-view">
+              <div class="empty-basket-icon">🧺</div>
+              <h3>Your basket is empty</h3>
+              <p>Browse our live-transparency kitchens or nutritious millet cards to start dining elegantly.</p>
+              <button class="btn btn-primary btn-sm ripple" id="cart-shop-now-btn">Explore Menu</button>
+            </div>
+
+            <!-- Cart Items Grid -->
+            <div class="cart-items-list" id="cart-items-container">
+              <!-- Rendered in app.js -->
+            </div>
+
+            <!-- Reward progress indicator -->
+            <div class="reward-progress-box glass-panel" id="cart-reward-box">
+              <div class="reward-header">
+                <span class="gift-icon">🎁</span>
+                <span id="cart-reward-text">Add ₹120 more for Free Organic Wildflower Honey!</span>
+              </div>
+              <div class="reward-progress-bar">
+                <div class="reward-progress-fill" id="cart-reward-progress" style="width: 60%"></div>
+              </div>
+            </div>
+
+            <!-- Premium Eco-Packaging Toggles -->
+            <div class="sustainability-box glass-panel">
+              <div class="sust-icon">🌿</div>
+              <div class="sust-details">
+                <h4>Carbon Neutral Cotton Pouch</h4>
+                <p>Deliver in a reusable woven cotton bag + tag, off-setting 100% of the delivery carbon footprint.</p>
+                <div class="sust-pricing">
+                  <span class="gold-accent">+ ₹20 Carbon Offset</span>
+                </div>
+              </div>
+              <div class="sust-toggle">
+                <input type="checkbox" id="packaging-eco-toggle" checked>
+                <label for="packaging-eco-toggle" class="toggle-switch"></label>
+              </div>
+            </div>
+
+            <!-- Bill details -->
+            <div class="bill-details-card glass-panel" id="cart-bill-card">
+              <h4>ZenBite Invoice Summary</h4>
+              <div class="bill-row">
+                <span>Organic Dishes Subtotal</span>
+                <span id="bill-subtotal">₹0</span>
+              </div>
+              <div class="bill-row">
+                <span>Sugarcane Packing & Sanitization</span>
+                <span class="gold-accent">Complimentary</span>
+              </div>
+              <div class="bill-row">
+                <span>Sustainable Cotton Packaging</span>
+                <span id="bill-packaging">₹20</span>
+              </div>
+              <div class="bill-row">
+                <span>Clean Energy Delivery (Eco-EV)</span>
+                <span id="bill-delivery">₹35</span>
+              </div>
+              <hr class="bill-divider">
+              <div class="bill-row grand-total-row">
+                <span>Grand Total</span>
+                <span id="bill-grandtotal">₹0</span>
+              </div>
+            </div>
+            
+            <!-- Trust Seal -->
+            <div class="trust-seals-grid">
+              <div class="trust-seal-item">
+                <span>🌿</span>
+                <p>100% Certified Organic</p>
+              </div>
+              <div class="trust-seal-item">
+                <span>👩‍⚕️</span>
+                <p>Dietician Curated</p>
+              </div>
+              <div class="trust-seal-item">
+                <span>🧪</span>
+                <p>Zero Heavy Metals</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Checkout Sticky Footer -->
+          <footer class="cart-sticky-footer" id="cart-footer-bar">
+            <div class="cart-address-summary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Delivering to <strong>Home (Vasant Kunj)</strong></span>
+            </div>
+            <button class="btn btn-primary btn-full ripple" id="cart-checkout-btn">
+              Proceed to Premium Checkout &bull; <span id="cart-checkout-total">₹0</span>
+            </button>
+          </footer>
+
+        </div>
+      </section>
+
+      <!-- SCREEN 7: CHECKOUT SCREEN -->
+      <section id="screen-checkout" class="app-screen hidden">
+        <div class="checkout-screen-layout">
+          
+          <div class="checkout-header">
+            <button class="back-btn icon-btn" id="checkout-back-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <h3>Secure Premium Checkout</h3>
+            <span>Locked</span>
+          </div>
+
+          <div class="checkout-body-scroll">
+            
+            <!-- Delivery Address Card -->
+            <div class="checkout-section-card glass-panel">
+              <div class="section-title-row">
+                <h4>1. Delivery Residence</h4>
+                <button class="edit-link">Change</button>
+              </div>
+              
+              <div class="address-card-selected">
+                <span class="address-type-badge">HOME</span>
+                <div class="address-details">
+                  <h5>Raghav Sharma</h5>
+                  <p>Vasant Kunj, Luxury Enclave, Block A-4, Penthouse 2, New Delhi, 110070</p>
+                  <p class="phone-num">Primary Contact: +91 98765 43210</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Eco-Delivery Scheduler -->
+            <div class="checkout-section-card glass-panel">
+              <h4>2. Sustainable EV Delivery Speed</h4>
+              
+              <div class="delivery-speeds-grid">
+                <div class="speed-card active">
+                  <div class="speed-head">
+                    <span class="speed-title">Instant Hot</span>
+                    <span class="speed-price">₹35</span>
+                  </div>
+                  <p class="speed-desc">Cooked fresh, routed immediately via Electric Vehicle. Arrives in 12-15 mins.</p>
+                </div>
+                
+                <div class="speed-card">
+                  <div class="speed-head">
+                    <span class="speed-title">Eco-Scheduled</span>
+                    <span class="speed-price">₹15</span>
+                  </div>
+                  <p class="speed-desc">Grouped with nearby organic shipments to minimize carbon footprint. Select slot.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="checkout-section-card glass-panel">
+              <h4>3. Luxury Payment Settlement</h4>
+              
+              <div class="payment-methods-list">
+                
+                <label class="payment-option active">
+                  <input type="radio" name="payment-method" value="upi" checked>
+                  <span class="radio-custom"></span>
+                  <div class="pay-details">
+                    <span class="pay-title">UPI Instant Transfer (Apple Pay / GPay)</span>
+                    <p class="pay-desc">Instant verification, complimentary organic seeds packet on payment.</p>
+                  </div>
+                  <span class="pay-icon">⚡</span>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="payment-method" value="card">
+                  <span class="radio-custom"></span>
+                  <div class="pay-details">
+                    <span class="pay-title">Premium Metal Cards (Amex / Diners)</span>
+                    <p class="pay-desc">Receive 5% ZenPoints back into your health account.</p>
+                  </div>
+                  <span class="pay-icon">💳</span>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="payment-method" value="wallet">
+                  <span class="radio-custom"></span>
+                  <div class="pay-details">
+                    <span class="pay-title">ZenBite Health Wallet</span>
+                    <p class="pay-desc">Pay using credit accumulated from organic streaks. Balance: ₹0</p>
+                  </div>
+                  <span class="pay-icon">🍃</span>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- Order Review summary list -->
+            <div class="checkout-section-card glass-panel">
+              <h4>4. Gastronomy Review</h4>
+              <div class="checkout-brief-items" id="checkout-items-summary">
+                <!-- Javascript fills this -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Checkout Sticky Footer -->
+          <footer class="checkout-sticky-footer">
+            <div class="checkout-guarantee">
+              <span>🔒 256-bit Encrypted Premium checkout &bull; Zero chemical policy</span>
+            </div>
+            <button class="btn btn-primary btn-full ripple" id="btn-place-order">
+              Authorize Order & Pay &bull; <span id="checkout-grandtotal-val">₹0</span>
+            </button>
+          </footer>
+
+        </div>
+      </section>
+
+      <!-- SCREEN 8: ORDER TRACKING SCREEN -->
+      <section id="screen-tracking" class="app-screen hidden">
+        <div class="tracking-screen-layout">
+          
+          <div class="tracking-header">
+            <h3>ZenBite Live Cook & Route</h3>
+            <span class="order-id-label" id="tracking-order-id">ID: ZB-9874-90</span>
+          </div>
+
+          <div class="tracking-body-scroll">
+            
+            <!-- Live Active Stream Card (Cooked just now transparency!) -->
+            <div class="tracking-live-kitchen-card glass-panel">
+              <div class="card-head-row">
+                <span class="tracking-live-badge"><span class="pulse-dot"></span> WATCH YOUR ORDER BEING COOKED</span>
+                <span class="time-elapsed-badge" id="tracking-time-left">Preparing: 8m left</span>
+              </div>
+              
+              <div class="tracking-stream-video-box" id="tracking-video-trigger">
+                <video id="tracking-video" src="" autoplay loop muted playsinline></video>
+                <div class="stream-glass-overlay">
+                  <div class="action-caption">
+                    <h5 id="tracking-action-title">Chef Rahul packing your Millet Samosas</h5>
+                    <p id="tracking-action-desc">Using sustainable sugarcane packaging with pristine hygiene seals.</p>
+                  </div>
+                  <button class="expand-stream-btn">Watch Fullscreen</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tracker Milestones -->
+            <div class="tracker-milestones-card glass-panel">
+              
+              <div class="milestone-item active" id="milestone-confirmed">
+                <div class="milestone-marker">
+                  <span class="inner-dot"></span>
+                </div>
+                <div class="milestone-info">
+                  <h4>Order Authenticated</h4>
+                  <p>11:51 AM &bull; Certified organic ingredients sourced from clean farmstocks.</p>
+                </div>
+              </div>
+
+              <div class="milestone-item active" id="milestone-cooking">
+                <div class="milestone-marker">
+                  <span class="inner-dot"></span>
+                </div>
+                <div class="milestone-info">
+                  <h4>Live Gourmet Hand-Cooking</h4>
+                  <p>11:53 AM &bull; Watch Chef Rahul prepare, spice, and clean-plate your meal live above.</p>
+                </div>
+              </div>
+
+              <div class="milestone-item" id="milestone-out">
+                <div class="milestone-marker">
+                  <span class="inner-dot"></span>
+                </div>
+                <div class="milestone-info">
+                  <h4>Clean Energy Transit (Eco-EV)</h4>
+                  <p>Awaiting Pickup &bull; Dispatched via zero-emission EV in thermal-lock bagasse.</p>
+                </div>
+              </div>
+
+              <div class="milestone-item" id="milestone-arrived">
+                <div class="milestone-marker">
+                  <span class="inner-dot"></span>
+                </div>
+                <div class="milestone-info">
+                  <h4>Arrived at Zen Garden</h4>
+                  <p>Eco-delivery partner will ring bells silently to maintain premium tranquility.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Delivery Partner Health and EV status -->
+            <div class="delivery-partner-card glass-panel">
+              <div class="partner-avatar">🛵</div>
+              <div class="partner-details">
+                <h4>Aditya Sen (Eco-Partner)</h4>
+                <p>Hygiene Check: 100% &bull; Fully Vaccinated &bull; Temp: 97.4°F</p>
+                <div class="ev-badge">
+                  <span>⚡ 100% Carbon Neutral Transit</span>
+                </div>
+              </div>
+              <button class="call-btn-link">Call Partner</button>
+            </div>
+
+            <!-- Simulated Delivery Vector Map -->
+            <div class="simulated-map-card glass-panel">
+              <div class="map-header">
+                <h4>Transit Dashboard Map</h4>
+                <span class="thermal-lock-badge">Sugarcane Heat Lock: 142°F 🔥</span>
+              </div>
+              
+              <!-- Vector map mock inside CSS container -->
+              <div class="vector-map-viewport">
+                <div class="map-grid-lines"></div>
+                <!-- Route Path SVG -->
+                <svg viewBox="0 0 300 150" class="map-svg-overlay">
+                  <!-- Road outline path -->
+                  <path d="M 20 120 Q 100 80 150 120 T 280 40" fill="none" stroke="#e9f5ed" stroke-width="8" stroke-linecap="round"/>
+                  <!-- Travelled road overlay -->
+                  <path d="M 20 120 Q 100 80 150 120 T 280 40" id="map-travelled-road" fill="none" stroke="#1b4332" stroke-width="4" stroke-linecap="round" stroke-dasharray="300" stroke-dashoffset="300"/>
+                  
+                  <!-- Kitchen Node -->
+                  <circle cx="20" cy="120" r="8" fill="#c5a059"/>
+                  <!-- User Node -->
+                  <circle cx="280" cy="40" r="8" fill="#1b4332"/>
+                  
+                  <!-- Floating Driver Node -->
+                  <g id="map-driver-group" transform="translate(20,120)">
+                    <circle cx="0" cy="0" r="10" fill="#c5a059" class="pulse-marker"/>
+                    <text x="-4" y="4" fill="#fdfbf7" font-size="10" font-weight="bold">🛵</text>
+                  </g>
+                </svg>
+                <div class="map-label kitchen-label">ZenBite Kitchen #1</div>
+                <div class="map-label user-label">Your Penthouse</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Go home/track another button -->
+          <footer class="tracking-sticky-footer">
+            <button class="btn btn-secondary btn-full ripple" id="tracking-home-btn">Return to Zen Garden Menu</button>
+          </footer>
+
+        </div>
+      </section>
+
+      <!-- SCREEN 9: PROFILE PAGE & HEALTH DASHBOARD -->
+      <section id="screen-profile" class="app-screen hidden">
+        <div class="profile-screen-layout">
+          
+          <div class="profile-header">
+            <h3>ZenHealth Lounge</h3>
+            <button id="profile-logout-btn" class="logout-btn">Sign Out</button>
+          </div>
+
+          <div class="profile-body-scroll">
+            
+            <!-- User Premium Card -->
+            <div class="profile-user-card glass-panel">
+              <div class="p-avatar">RS</div>
+              <div class="p-info">
+                <h4>Raghav Sharma</h4>
+                <p>Zen Club Platinum Tier &bull; Sowing health since May 2026</p>
+                <span class="leaf-streak-counter">🍃 14-Day Organic Streak Active</span>
+              </div>
+            </div>
+
+            <!-- ZenHealth Macro Metrics Tracker (Dietician logs) -->
+            <div class="health-dashboard-card glass-panel">
+              <div class="h-title-row">
+                <h4>ZenHealth Macro Dashboard</h4>
+                <span class="dietician-approved-stamp">Official Dietician Sync</span>
+              </div>
+              <p class="h-subtitle">Aggregated macros from your ZenBite organic meals this week:</p>
+              
+              <div class="health-stats-row">
+                <div class="health-stat-col">
+                  <span class="col-val">2,450</span>
+                  <span class="col-lbl">Cals Consumed</span>
+                </div>
+                <div class="health-stat-col">
+                  <span class="col-val">120g</span>
+                  <span class="col-lbl">Clean Protein</span>
+                </div>
+                <div class="health-stat-col">
+                  <span class="col-val">84%</span>
+                  <span class="col-lbl">Organic Score</span>
+                </div>
+                <div class="health-stat-col text-gold">
+                  <span class="col-val">140g</span>
+                  <span class="col-lbl">Millet Fiber</span>
+                </div>
+              </div>
+
+              <!-- CSS Health Graph -->
+              <div class="health-graph-container">
+                <div class="graph-bar-item">
+                  <div class="graph-fill" style="height: 60%"></div>
+                  <span class="graph-day">Mon</span>
+                </div>
+                <div class="graph-bar-item">
+                  <div class="graph-fill" style="height: 85%"></div>
+                  <span class="graph-day">Tue</span>
+                </div>
+                <div class="graph-bar-item">
+                  <div class="graph-fill animate-pulse" style="height: 95%"></div>
+                  <span class="graph-day">Wed</span>
+                </div>
+                <div class="graph-bar-item">
+                  <div class="graph-fill" style="height: 40%"></div>
+                  <span class="graph-day">Thu</span>
+                </div>
+                <div class="graph-bar-item">
+                  <div class="graph-fill" style="height: 70%"></div>
+                  <span class="graph-day">Fri</span>
+                </div>
+                <div class="graph-bar-item">
+                  <div class="graph-fill" style="height: 50%"></div>
+                  <span class="graph-day">Sat</span>
+                </div>
+                <div class="graph-bar-item">
+                  <div class="graph-fill" style="height: 80%"></div>
+                  <span class="graph-day">Sun</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subscription meal plans -->
+            <div class="profile-subscriptions-card glass-panel">
+              <h4>Your Premium Meal Subscriptions</h4>
+              <p class="subscription-p">Healthy meals delivered on autopilot daily. Cancel or swap at any time.</p>
+              
+              <div class="subscriptions-list-wrapper">
+                
+                <div class="sub-item-card active">
+                  <div class="sub-item-header">
+                    <h5>Millet Power Breakfast Box</h5>
+                    <span class="sub-status-badge">ACTIVE</span>
+                  </div>
+                  <p>Daily at 8:00 AM &bull; High-fiber organic traditional breakfast.</p>
+                  <div class="sub-item-footer">
+                    <span>Renews: 12 June 2026</span>
+                    <button class="btn btn-link btn-xs">Modify Box</button>
+                  </div>
+                </div>
+
+                <div class="sub-item-card inactive">
+                  <div class="sub-item-header">
+                    <h5>Zen Gym Salad & Protein Pack</h5>
+                    <span class="sub-status-badge inactive">PAUSED</span>
+                  </div>
+                  <p>Daily at 1:30 PM &bull; High-protein cottage cheese & green bowls.</p>
+                  <div class="sub-item-footer">
+                    <span>Paused by User</span>
+                    <button class="btn btn-secondary btn-xs ripple">Resume Subscription</button>
+                  </div>
+                </div>
+
+              </div>
+              <button class="btn btn-secondary btn-full ripple btn-sm">+ Construct Custom Meal Plan</button>
+            </div>
+
+            <!-- Carbon footprint & Sustainable savings -->
+            <div class="carbon-saving-card glass-panel">
+              <h4>Green Earth Footprint</h4>
+              <div class="carbon-metric-row">
+                <div class="c-graphic">🌳</div>
+                <div class="c-text">
+                  <h5>4.2 kg CO₂ Saved This Month</h5>
+                  <p>Through ZenBite Eco-EV delivery routing and sugarcane bagasse fiber containers instead of heavy plastic boxes.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Premium Navigation Bar (Only active when authenticated) -->
+    <nav id="app-nav-bar" class="app-navigation-bar hidden">
+      <button class="nav-tab active" data-target="screen-home" id="nav-btn-home">
+        <span class="nav-icon">🍃</span>
+        <span class="nav-label">Zen Garden</span>
+      </button>
+      
+      <button class="nav-tab" data-target="screen-live" id="nav-btn-live">
+        <span class="nav-icon active-pulse"><span class="nav-pulse-dot"></span>📺</span>
+        <span class="nav-label">Live Cook</span>
+      </button>
+
+      <button class="nav-tab" data-target="screen-cart" id="nav-btn-cart">
+        <span class="nav-icon relative-badge">
+          🧺
+          <span class="nav-badge" id="nav-cart-badge">0</span>
+        </span>
+        <span class="nav-label">Basket</span>
+      </button>
+
+      <button class="nav-tab" data-target="screen-profile" id="nav-btn-profile">
+        <span class="nav-icon">🧘‍♂️</span>
+        <span class="nav-label">Lounge</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
