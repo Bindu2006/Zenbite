@@ -79,7 +79,7 @@ body {
 /* On Desktop: Show a beautiful luxury phone body structure */
 @media (min-width: 500px) {
   #app-container {
-    border-radius: 40px;
+    border-radius: 1400px;
     height: 90vh;
     border: 10px solid #231b15; /* Elegant metallic obsidian phone bezel */
     box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--color-gold);
